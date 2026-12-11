@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi cuaderno de la asamblea 2026-2027</title>
+<meta name="description" content="Mi cuaderno de la asamblea de circuito 2026-2027: «El que confía en Jehová es feliz». Notas, casillas y dibujo, todo editable y sin internet.">
+<meta name="theme-color" content="#1f3a6e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mi cuaderno">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar" role="banner">
+  <div class="bar-in">
+    <img class="bar-logo" src="icons/favicon-48.png" width="34" height="34" alt="">
+    <div class="bar-title">Mi cuaderno de la asamblea<small>El que confía en Jehová es feliz</small></div>
+    <span class="saved" id="saved" aria-live="polite">✓ Guardado</span>
+    <span class="prog" id="prog" title="Partes del programa palomeadas">0/0</span>
+    <button class="icon-btn" id="btn-menu" type="button" aria-label="Abrir menú" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
+  </div>
+  <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+  <div class="edit-banner" id="edit-banner"><span>✏️ Modo edición: toca cualquier texto del programa para cambiarlo</span><button type="button" id="btn-edit-done">Listo</button></div>
+</div>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-bg" data-close></div>
+  <div class="menu-panel" role="dialog" aria-label="Menú">
+    <h3>Ir a la hoja</h3>
+    <div class="menu-list">
+      <a href="#h1" data-go="1">1<span>Inicio</span></a>
+      <a href="#h2" data-go="2">2<span>9:40 – 10:00</span></a>
+      <a href="#h3" data-go="3">3<span>10:15</span></a>
+      <a href="#h4" data-go="4">4<span>11:05 – 11:15</span></a>
+      <a href="#h5" data-go="5">5<span>11:35 – Comida</span></a>
+      <a href="#h6" data-go="6">6<span>1:20 – 2:05</span></a>
+      <a href="#h7" data-go="7">7<span>2:35 – 2:45</span></a>
+      <a href="#h8" data-go="8">8<span>3:30 – 4:00</span></a>
+      <a href="#h9" data-go="9">9<span>Dibujo y meta</span></a>
+    </div>
+    <h3>Opciones</h3>
+    <button class="menu-act" type="button" id="act-edit">✏️ Editar textos del programa</button>
+    <button class="menu-act" type="button" id="act-install" hidden>📲 Instalar la app</button>
+    <div class="menu-note" id="ios-note" hidden>En iPhone/iPad: toca <b>Compartir</b> (cuadro con flecha) y luego <b>Añadir a pantalla de inicio</b>.</div>
+    <button class="menu-act" type="button" id="act-print">🖨️ Imprimir / guardar como PDF</button>
+    <button class="menu-act" type="button" id="act-export">⬇️ Guardar copia de seguridad</button>
+    <button class="menu-act" type="button" id="act-import">⬆️ Cargar copia de seguridad</button>
+    <input type="file" id="file-import" accept="application/json,.json" hidden>
+    <button class="menu-act" type="button" id="act-restore">↩️ Restaurar textos originales</button>
+    <button class="menu-act danger" type="button" id="act-reset">🗑️ Borrar mis notas, casillas y dibujo</button>
+  </div>
+</div>
+
+<main id="app">
+<section class="sheet" id="h1" aria-label="Hoja 1 de 9">
+
+
+<div class="hero"><img src="img/portada.jpg" width="1100" height="595" alt="Una familia con sus Biblias llega al lugar de la asamblea"><div class="hero-txt"><p class="kicker"><span data-t="h1-1">Asamblea de circuito 2026-2027 · Mi cuaderno de la asamblea</span></p><h1><span data-t="h1-2">El que confía en Jehová es feliz</span></h1></div></div>
+<div class="idrow">
+<div class="idf full"><label for="nombre">Mi nombre:</label><textarea class="fld" id="nombre" data-f="nombre" data-single rows="1" enterkeyhint="done" autocomplete="name" aria-label="Mi nombre"></textarea></div>
+<div class="idf"><label for="fecha">Fecha:</label><textarea class="fld" id="fecha" data-f="fecha" data-single rows="1" enterkeyhint="done" aria-label="Fecha"></textarea></div>
+<div class="idf"><label for="lugar">Lugar:</label><textarea class="fld" id="lugar" data-f="lugar" data-single rows="1" enterkeyhint="done" aria-label="Lugar"></textarea></div>
+</div>
+<div class="tema"><b><span data-t="h1-3">Texto temático:</span></b> <span data-t="h1-4">busca en tu Biblia</span> <b><span data-t="h1-5">Proverbios 16:20</span></b> <span data-t="h1-6">y léelo con tu familia antes de la asamblea.</span></div>
+<h2 class="sec"><span data-t="h1-7">¿Cómo uso mi cuaderno?</span></h2>
+<div class="steps">
+<div class="step"><span class="n">1</span><span data-t="h1-8">Sigue el programa y palomea cada parte</span></div>
+<div class="step"><span class="n">2</span><span data-t="h1-9">Busca los textos en tu Biblia</span></div>
+<div class="step"><span class="n">3</span><span data-t="h1-10">Escribe los puntos que escuches</span></div>
+<div class="step"><span class="n">4</span><span data-t="h1-11">Contesta la pregunta de cada discurso</span></div>
+</div>
+
+<footer class="sheet-foot"><span>Hoja 1 de 9</span></footer>
+</section>
+<section class="sheet" id="h2" aria-label="Hoja 2 de 9">
+<header class="sheet-head"><span class="t">Mi cuaderno de la asamblea</span><span class="badge ">Mañana</span></header>
+
+<div class="row" data-item><label class="chk"><input type="checkbox" data-c="h2-musica" aria-label="Marcar Música"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><span class="time"><span data-t="h2-musica-1">9:40</span></span><span class="what"><span data-t="h2-musica-2">Música</span></span></div>
+<div class="row" data-item><label class="chk"><input type="checkbox" data-c="h2-cancion31" aria-label="Marcar Canción 31 y oración"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><span class="time"><span data-t="h2-cancion31-2">9:50</span></span><span class="what"><span data-t="h2-cancion31-3">Canción 31 y oración</span> <span class="note" data-t="h2-cancion31-1">· «Camina siempre con Jehová»</span></span></div>
+<div class="card" data-item>
+<div class="card-h"><label class="chk"><input type="checkbox" data-c="h2-disc" aria-label="Marcar: discurso de las 10:00"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><span class="pill"><span data-t="h2-1">10:00</span></span><h3 data-t="h2-2">¿Por qué debemos confiar en Jehová con todo el corazón?</h3></div>
+<div class="q"><b><span data-t="h2-4">Pregunta:</span></b> <span data-t="h2-5">¿Cómo demostramos que confiamos en Jehová con todo nuestro corazón?</span> <span class="chip" data-t="h2-3">Prov. 3:5, 6</span></div>
+<p class="lbl"><span data-t="h2-6">Puntos que escuché:</span></p>
+<div class="lines" data-lines="h2p" data-n="7"></div>
+</div>
+
+<footer class="sheet-foot"><span>Hoja 2 de 9</span></footer>
+</section>
+<section class="sheet" id="h3" aria-label="Hoja 3 de 9">
+<header class="sheet-head"><span class="t">Mi cuaderno de la asamblea</span><span class="badge ">Mañana</span></header>
+
+<div class="card" data-item>
+<div class="card-h"><label class="chk"><input type="checkbox" data-c="h3-serie" aria-label="Marcar: serie de las 10:15"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><span class="pill"><span data-t="h3-1">10:15</span></span><h3 data-t="h3-2">Serie de discursos: Imitemos a los que confiaron en Jehová</h3></div>
+<div class="q"><b><span data-t="h3-6">Pregunta:</span></b> <span data-t="h3-7">¿Cómo podemos imitar a Barac, a la mujer sunamita y a Daniel, Hananías, Misael y Azarías?</span> <span class="chip" data-t="h3-3">Luc. 16:10</span> <span class="chip" data-t="h3-4">Sal. 50:15</span> <span class="chip" data-t="h3-5">Sal. 119:112</span></div>
+</div>
+<div class="person" data-item><div class="photo"><img src="img/barac.jpg" width="361" height="340" loading="lazy" decoding="async" alt="Barac caminando por un paisaje montañoso"></div><div class="body"><div class="card-h"><label class="chk"><input type="checkbox" data-c="h3-barac" aria-label="Marcar: Barac"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><h3 data-t="h3-barac-1">Barac</h3></div><p class="lbl"><span data-t="h3-barac-2">Puntos que escuché:</span></p><div class="lines" data-lines="h3-baracp" data-n="3"></div></div></div>
+<div class="person" data-item><div class="photo"><img src="img/sunamita.jpg" width="361" height="340" loading="lazy" decoding="async" alt="La mujer sunamita preparando un lecho"></div><div class="body"><div class="card-h"><label class="chk"><input type="checkbox" data-c="h3-sunamita" aria-label="Marcar: La mujer sunamita"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><h3 data-t="h3-sunamita-1">La mujer sunamita</h3></div><p class="lbl"><span data-t="h3-sunamita-2">Puntos que escuché:</span></p><div class="lines" data-lines="h3-sunamitap" data-n="3"></div></div></div>
+<div class="person" data-item><div class="photo"><img src="img/daniel.jpg" width="361" height="340" loading="lazy" decoding="async" alt="Daniel, Hananías, Misael y Azarías comiendo con sencillez"></div><div class="body"><div class="card-h"><label class="chk"><input type="checkbox" data-c="h3-daniel" aria-label="Marcar: Daniel, Hananías, Misael y Azarías"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><h3 data-t="h3-daniel-1">Daniel, Hananías, Misael y Azarías</h3></div><p class="lbl"><span data-t="h3-daniel-2">Puntos que escuché:</span></p><div class="lines" data-lines="h3-danielp" data-n="3"></div></div></div>
+
+<footer class="sheet-foot"><span>Hoja 3 de 9</span></footer>
+</section>
+<section class="sheet" id="h4" aria-label="Hoja 4 de 9">
+<header class="sheet-head"><span class="t">Mi cuaderno de la asamblea</span><span class="badge ">Mañana</span></header>
+
+<div class="row" data-item><label class="chk"><input type="checkbox" data-c="h4-cancion57" aria-label="Marcar Canción 57 y anuncios"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><span class="time"><span data-t="h4-cancion57-2">11:05</span></span><span class="what"><span data-t="h4-cancion57-3">Canción 57 y anuncios</span> <span class="note" data-t="h4-cancion57-1">· «Predicamos a toda clase de personas»</span></span></div>
+<div class="card" data-item>
+<div class="card-h"><label class="chk"><input type="checkbox" data-c="h4-disc" aria-label="Marcar: discurso de las 11:15"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><span class="pill"><span data-t="h4-1">11:15</span></span><h3 data-t="h4-2">Ayudemos a otros a confiar en el “Dios vivo y verdadero”</h3></div>
+<div class="photo"><img src="img/ayudar.jpg" width="1045" height="451" loading="lazy" decoding="async" alt="Una mujer conversa con un hombre mayor usando una tableta"></div>
+<div class="q"><b><span data-t="h4-4">Pregunta:</span></b> <span data-t="h4-5">¿Qué nos ayudará a iniciar conversaciones con personas que tienen formas de pensar o antecedentes muy diferentes a los nuestros?</span> <span class="chip" data-t="h4-3">1 Cor. 9:19-23</span></div>
+<p class="lbl"><span data-t="h4-6">Puntos que escuché:</span></p>
+<div class="lines" data-lines="h4p" data-n="5"></div>
+</div>
+
+<footer class="sheet-foot"><span>Hoja 4 de 9</span></footer>
+</section>
+<section class="sheet" id="h5" aria-label="Hoja 5 de 9">
+<header class="sheet-head"><span class="t">Mi cuaderno de la asamblea</span><span class="badge ">Mañana</span></header>
+
+<div class="card" data-item>
+<div class="card-h"><label class="chk"><input type="checkbox" data-c="h5-disc" aria-label="Marcar: discurso de bautismo"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><span class="pill"><span data-t="h5-1">11:35</span></span><h3 data-t="h5-2">Discurso de bautismo: «Tu Padre, que mira en secreto, te lo pagará»</h3></div>
+<div class="photo"><img src="img/bautismo.jpg" width="1045" height="496" loading="lazy" decoding="async" alt="Un joven es bautizado en una piscina"></div>
+<p class="q-line"><span data-t="h5-3">¿Cuántos se bautizaron? Colorea uno por cada uno:</span></p>
+<div class="circles" data-circles="20" role="group" aria-label="Círculos para colorear, uno por cada bautizado"></div>
+<p class="lbl"><span data-t="h5-4">Puntos que escuché:</span></p>
+<div class="lines" data-lines="h5p" data-n="4"></div>
+</div>
+<div class="row" data-item><label class="chk"><input type="checkbox" data-c="h5-cancion29" aria-label="Marcar Canción 29"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><span class="time"><span data-t="h5-cancion29-2">12:05</span></span><span class="what"><span data-t="h5-cancion29-3">Canción 29</span> <span class="note" data-t="h5-cancion29-1">· «Hagamos honor a nuestro nombre»</span></span></div>
+<div class="row meal" data-item><label class="chk"><input type="checkbox" data-c="h5-comida" aria-label="Marcar: Comida"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><span class="tag"><span data-t="h5-5">Comida</span></span><span class="what"><span data-t="h5-6">Platiqué con mi familia lo que más me gustó de la mañana</span></span></div>
+
+<footer class="sheet-foot"><span>Hoja 5 de 9</span></footer>
+</section>
+<section class="sheet" id="h6" aria-label="Hoja 6 de 9">
+<header class="sheet-head"><span class="t">Mi cuaderno de la asamblea</span><span class="badge tarde">Tarde</span></header>
+
+<div class="row" data-item><label class="chk"><input type="checkbox" data-c="h6-musica" aria-label="Marcar Música"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><span class="time"><span data-t="h6-musica-1">1:20</span></span><span class="what"><span data-t="h6-musica-2">Música</span></span></div>
+<div class="row" data-item><label class="chk"><input type="checkbox" data-c="h6-cancion8" aria-label="Marcar Canción 8 y oración"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><span class="time"><span data-t="h6-cancion8-2">1:30</span></span><span class="what"><span data-t="h6-cancion8-3">Canción 8 y oración</span> <span class="note" data-t="h6-cancion8-1">· «Jehová es mi Refugio»</span></span></div>
+<div class="card" data-item>
+<div class="card-h"><label class="chk"><input type="checkbox" data-c="h6-publico" aria-label="Marcar: discurso público"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><span class="pill"><span data-t="h6-1">1:35</span></span><h3 data-t="h6-2">Discurso público: «¿En quién sí se puede confiar?»</h3></div>
+<p class="lbl"><span data-t="h6-3">Puntos que escuché:</span></p>
+<div class="lines" data-lines="h6a" data-n="5"></div>
+</div>
+<div class="card" data-item>
+<div class="card-h"><label class="chk"><input type="checkbox" data-c="h6-atalaya" aria-label="Marcar: Resumen de La Atalaya"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><span class="pill"><span data-t="h6-4">2:05</span></span><h3><span data-t="h6-5">Resumen de </span><em data-t="h6-6">La Atalaya</em></h3></div>
+<div><p class="lbl"><span data-t="h6-7">Título del artículo:</span></p><textarea class="fld" id="h6-titulo" data-f="h6-titulo" data-single rows="1" enterkeyhint="done" aria-label="Título del artículo"></textarea></div>
+<p class="lbl"><span data-t="h6-8">Puntos que escuché:</span></p>
+<div class="lines" data-lines="h6b" data-n="4"></div>
+</div>
+
+<footer class="sheet-foot"><span>Hoja 6 de 9</span></footer>
+</section>
+<section class="sheet" id="h7" aria-label="Hoja 7 de 9">
+<header class="sheet-head"><span class="t">Mi cuaderno de la asamblea</span><span class="badge tarde">Tarde</span></header>
+
+<div class="row" data-item><label class="chk"><input type="checkbox" data-c="h7-cancion135" aria-label="Marcar Canción 135 y anuncios"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><span class="time"><span data-t="h7-cancion135-2">2:35</span></span><span class="what"><span data-t="h7-cancion135-3">Canción 135 y anuncios</span> <span class="note" data-t="h7-cancion135-1">· «Jehová te pide: “Sé sabio, hijo mío”»</span></span></div>
+<div class="card" data-item>
+<div class="card-h"><label class="chk"><input type="checkbox" data-c="h7-serie" aria-label="Marcar: serie de las 2:45"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><span class="pill"><span data-t="h7-1">2:45</span></span><h3 data-t="h7-2">Serie de discursos: Confíe en la sabiduría de Jehová…</h3></div>
+<div class="q"><b><span data-t="h7-7">Pregunta:</span></b> <span data-t="h7-8">¿Por qué debemos confiar en la sabiduría de Jehová?</span> <span class="chip" data-t="h7-3">Prov. 3:13, 18</span> <span class="chip" data-t="h7-4">Prov. 16:3</span> <span class="chip" data-t="h7-5">Prov. 22:6</span> <span class="chip" data-t="h7-6">1 Cor. 10:13</span></div>
+</div>
+<div class="cols">
+<div class="col g" data-item><div class="photo"><img src="img/hijos.jpg" width="326" height="285" loading="lazy" decoding="async" alt="Un padre enseña la Biblia a su hijo"></div><div class="card-h"><label class="chk"><input type="checkbox" data-c="h7-hijos" aria-label="Marcar: …al educar a sus hijos"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><h3 data-t="h7-hijos-1">…al educar a sus hijos</h3></div><p class="lbl"><span data-t="h7-hijos-2">Puntos que escuché:</span></p><div class="lines" data-lines="h7-hijosp" data-n="5"></div></div>
+<div class="col y" data-item><div class="photo"><img src="img/futuro.jpg" width="326" height="285" loading="lazy" decoding="async" alt="Una joven estudia la Biblia y hace planes"></div><div class="card-h"><label class="chk"><input type="checkbox" data-c="h7-futuro" aria-label="Marcar: …al hacer planes para el futuro"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><h3 data-t="h7-futuro-1">…al hacer planes para el futuro</h3></div><p class="lbl"><span data-t="h7-futuro-2">Puntos que escuché:</span></p><div class="lines" data-lines="h7-futurop" data-n="5"></div></div>
+<div class="col b" data-item><div class="photo"><img src="img/tentaciones.jpg" width="326" height="285" loading="lazy" decoding="async" alt="Un joven se aleja de una mala influencia en la escuela"></div><div class="card-h"><label class="chk"><input type="checkbox" data-c="h7-tentaciones" aria-label="Marcar: …al enfrentar tentaciones"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><h3 data-t="h7-tentaciones-1">…al enfrentar tentaciones</h3></div><p class="lbl"><span data-t="h7-tentaciones-2">Puntos que escuché:</span></p><div class="lines" data-lines="h7-tentacionesp" data-n="5"></div></div>
+</div>
+
+<footer class="sheet-foot"><span>Hoja 7 de 9</span></footer>
+</section>
+<section class="sheet" id="h8" aria-label="Hoja 8 de 9">
+<header class="sheet-head"><span class="t">Mi cuaderno de la asamblea</span><span class="badge tarde">Tarde</span></header>
+
+<div class="card" data-item>
+<div class="card-h"><label class="chk"><input type="checkbox" data-c="h8-disc" aria-label="Marcar: discurso de las 3:30"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><span class="pill"><span data-t="h8-1">3:30</span></span><h3 data-t="h8-2">«El que confía en Jehová es feliz»</h3></div>
+<div class="photo"><img src="img/familia.jpg" width="1045" height="360" loading="lazy" decoding="async" alt="Una familia con sus Biblias en el lugar de la asamblea"></div>
+<div class="q"><b><span data-t="h8-4">Pregunta:</span></b> <span data-t="h8-5">¿Por qué debemos confiar siempre en Jehová?</span> <span class="chip" data-t="h8-3">Prov. 16:20</span></div>
+<p class="lbl"><span data-t="h8-6">Puntos que escuché:</span></p>
+<div class="lines" data-lines="h8p" data-n="6"></div>
+</div>
+<div class="row" data-item><label class="chk"><input type="checkbox" data-c="h8-cancion54" aria-label="Marcar Canción 54 y oración"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span></label><span class="time"><span data-t="h8-cancion54-2">4:00</span></span><span class="what"><span data-t="h8-cancion54-3">Canción 54 y oración</span> <span class="note" data-t="h8-cancion54-1">· «“Este es el camino”»</span></span></div>
+
+<footer class="sheet-foot"><span>Hoja 8 de 9</span></footer>
+</section>
+<section class="sheet" id="h9" aria-label="Hoja 9 de 9">
+<header class="sheet-head"><span class="t">Mi cuaderno de la asamblea</span><span class="badge fin">Al terminar</span></header>
+
+<h2 class="sec"><span data-t="h9-1">Dibuja lo que más te gustó de la asamblea</span></h2>
+<div class="draw-tools" role="toolbar" aria-label="Herramientas de dibujo">
+<button class="swatch" type="button" data-color="#1e2a44" style="background:#1e2a44" aria-label="Color Negro azulado" aria-pressed="true"></button><button class="swatch" type="button" data-color="#4a86d9" style="background:#4a86d9" aria-label="Color Azul" aria-pressed="false"></button><button class="swatch" type="button" data-color="#23764a" style="background:#23764a" aria-label="Color Verde" aria-pressed="false"></button><button class="swatch" type="button" data-color="#f2b632" style="background:#f2b632" aria-label="Color Amarillo" aria-pressed="false"></button><button class="swatch" type="button" data-color="#e8743b" style="background:#e8743b" aria-label="Color Naranja" aria-pressed="false"></button><button class="swatch" type="button" data-color="#d64545" style="background:#d64545" aria-label="Color Rojo" aria-pressed="false"></button><button class="swatch" type="button" data-color="#8a5cc8" style="background:#8a5cc8" aria-label="Color Morado" aria-pressed="false"></button>
+<span class="sep"></span>
+<button class="tool" type="button" data-size="4" aria-pressed="false" aria-label="Línea fina">Fino</button>
+<button class="tool" type="button" data-size="9" aria-pressed="true" aria-label="Línea media">Medio</button>
+<button class="tool" type="button" data-size="20" aria-pressed="false" aria-label="Línea gruesa">Grueso</button>
+<span class="sep"></span>
+<button class="tool" type="button" id="t-erase" aria-pressed="false">Borrador</button>
+<button class="tool" type="button" id="t-undo">Deshacer</button>
+<button class="tool danger" type="button" id="t-clear">Borrar todo</button>
+<button class="tool" type="button" id="t-mode" aria-pressed="true" title="Con el dedo: dibujar o mover la página">Dibujar con el dedo</button>
+</div>
+<div class="canvas-wrap"><canvas id="lienzo" width="1200" height="1110" aria-label="Espacio para dibujar"></canvas><div class="canvas-hint" id="hint">Toca aquí y dibuja<br>lo que más te gustó</div></div>
+<div class="card meta-lines">
+<h3 data-t="h9-2">Mi meta después de la asamblea</h3>
+<p class="lbl"><span data-t="h9-3">Para confiar más en Jehová, voy a…</span></p>
+<div class="lines" data-lines="h9meta" data-n="3"></div>
+</div>
+
+<footer class="sheet-foot with-credit"><span>Hoja 9 de 9</span><span class="credit">recursosteocraticos.com</span></footer>
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
